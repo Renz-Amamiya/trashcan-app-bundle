@@ -8,11 +8,7 @@ import 'shared/theme/app_colors.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(
-    const ProviderScope(
-      child: TrashScanApp(),
-    ),
-  );
+  runApp(const ProviderScope(child: TrashScanApp()));
 }
 
 class TrashScanApp extends ConsumerWidget {

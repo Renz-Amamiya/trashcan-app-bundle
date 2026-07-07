@@ -38,10 +38,7 @@ class GlassCard extends StatelessWidget {
                 ? const LinearGradient(
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
-                    colors: [
-                      Color(0x338538C7),
-                      Color(0x0DFFFFFF),
-                    ],
+                    colors: [Color(0x338538C7), Color(0x0DFFFFFF)],
                   )
                 : null,
           ),

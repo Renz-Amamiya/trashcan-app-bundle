@@ -1,9 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:permission_handler/permission_handler.dart';
 
-final permissionProvider = NotifierProvider<PermissionNotifier, PermissionStatus>(
-  PermissionNotifier.new,
-);
+final permissionProvider =
+    NotifierProvider<PermissionNotifier, PermissionStatus>(
+      PermissionNotifier.new,
+    );
 
 class PermissionNotifier extends Notifier<PermissionStatus> {
   bool _isRequesting = false;
@@ -21,7 +22,7 @@ class PermissionNotifier extends Notifier<PermissionStatus> {
 
   Future<void> requestPermission() async {
     if (_isRequesting) return;
-    
+
     _isRequesting = true;
     try {
       final status = await Permission.camera.request();

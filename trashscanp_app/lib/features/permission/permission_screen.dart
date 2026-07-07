@@ -37,14 +37,17 @@ class PermissionScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 48),
               CupertinoButton.filled(
-                onPressed: () => ref.read(permissionProvider.notifier).requestPermission(),
+                onPressed: () =>
+                    ref.read(permissionProvider.notifier).requestPermission(),
                 child: const Text('Berikan Izin'),
               ),
               CupertinoButton(
                 onPressed: () => openAppSettings(),
                 child: Text(
                   'Buka Pengaturan',
-                  style: AppTextStyles.scoreText.copyWith(color: AppColors.purpleLight),
+                  style: AppTextStyles.scoreText.copyWith(
+                    color: AppColors.purpleLight,
+                  ),
                 ),
               ),
             ],

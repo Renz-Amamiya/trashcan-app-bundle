@@ -20,10 +20,7 @@ class StatusPill extends StatelessWidget {
         children: [
           _PulseDot(status: status),
           const SizedBox(width: 8),
-          Text(
-            _getStatusText(status),
-            style: AppTextStyles.statusLabel,
-          ),
+          Text(_getStatusText(status), style: AppTextStyles.statusLabel),
         ],
       ),
     );
@@ -51,7 +48,8 @@ class _PulseDot extends StatefulWidget {
   State<_PulseDot> createState() => _PulseDotState();
 }
 
-class _PulseDotState extends State<_PulseDot> with SingleTickerProviderStateMixin {
+class _PulseDotState extends State<_PulseDot>
+    with SingleTickerProviderStateMixin {
   late AnimationController _controller;
 
   @override
@@ -104,7 +102,11 @@ class _PulseDotState extends State<_PulseDot> with SingleTickerProviderStateMixi
           color: color,
           shape: BoxShape.circle,
           boxShadow: [
-            BoxShadow(color: color.withValues(alpha: 0.5), blurRadius: 4, spreadRadius: 2),
+            BoxShadow(
+              color: color.withValues(alpha: 0.5),
+              blurRadius: 4,
+              spreadRadius: 2,
+            ),
           ],
         ),
       ),

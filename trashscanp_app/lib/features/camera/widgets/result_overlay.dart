@@ -28,18 +28,24 @@ class ResultOverlay extends StatelessWidget {
               decoration: BoxDecoration(
                 color: result.category.color.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(6),
-                border: Border.all(color: result.category.color.withValues(alpha: 0.5)),
+                border: Border.all(
+                  color: result.category.color.withValues(alpha: 0.5),
+                ),
               ),
               child: Text(
                 result.category.label.toUpperCase(),
-                style: AppTextStyles.categoryLabel.copyWith(color: result.category.color),
+                style: AppTextStyles.categoryLabel.copyWith(
+                  color: result.category.color,
+                ),
               ),
             ),
             const SizedBox(height: 12),
           ],
           Text(
             result.label,
-            style: isEmpty ? AppTextStyles.scoreText : AppTextStyles.resultLabel,
+            style: isEmpty
+                ? AppTextStyles.scoreText
+                : AppTextStyles.resultLabel,
           ),
           if (!isEmpty) ...[
             const SizedBox(height: 16),
@@ -49,7 +55,9 @@ class ResultOverlay extends StatelessWidget {
                 Text('Confidence', style: AppTextStyles.scoreText),
                 Text(
                   '${(result.confidence * 100).toStringAsFixed(1)}%',
-                  style: AppTextStyles.scoreText.copyWith(color: AppColors.textPrimary),
+                  style: AppTextStyles.scoreText.copyWith(
+                    color: AppColors.textPrimary,
+                  ),
                 ),
               ],
             ),
